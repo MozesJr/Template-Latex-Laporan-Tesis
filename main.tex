@@ -1,0 +1,57 @@
+% =========================================================================
+% Template ini dibuat oleh: Mozes Markus Sapari
+% Website: https://mozesjr.github.io/
+% Repository: https://github.com/MozesJr/Template-Latex-Laporan-Tesis.git
+% =========================================================================
+% ============================================================
+% main.tex — FINAL VERSION
+% ============================================================
+\documentclass[12pt, a4paper, oneside]{report}
+\input{preamble}
+
+\begin{document}
+
+% --------------------------------------------------
+% Front Matter (Romawi Kecil)
+% --------------------------------------------------
+\pagenumbering{roman}
+
+\include{halaman_judul}
+\include{halaman_persetujuan}
+\include{halaman_pengesahan}
+\include{intisari}
+\include{abstract_en}
+
+\input{daftar_isi.tex}
+\input{daftar_gambar.tex}
+\input{daftar_tabel.tex}
+
+% --------------------------------------------------
+% Main Matter (Angka Arab mulai dari 1)
+% --------------------------------------------------
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\include{bab1_pendahuluan}
+\include{bab2_tinjauan_pustaka}
+\include{bab3_metodologi}
+\include{bab4_implementasi}
+\include{bab5_hasil_pembahasan}
+\include{bab6_kesimpulan}
+
+% --------------------------------------------------
+% Back Matter — DAFTAR PUSTAKA
+% Panduan: urutan abjad, 1 spasi dalam, 1.5 spasi antar
+% --------------------------------------------------
+\cleardoublepage
+\addcontentsline{toc}{chapter}{DAFTAR PUSTAKA}
+\printbibliography[heading=ugm, title={DAFTAR PUSTAKA}]
+
+% --------------------------------------------------
+% Lampiran
+% --------------------------------------------------
+\appendix
+\include{lampiran}
+
+\end{document}

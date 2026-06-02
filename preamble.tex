@@ -1,0 +1,398 @@
+% =========================================================================
+% Template ini dibuat oleh: Mozes Markus Sapari
+% Website: https://mozesjr.github.io/
+% Repository: https://github.com/MozesJr/Template-Latex-Laporan-Tesis.git
+% =========================================================================
+% ============================================================
+% preamble.tex — FINAL VERSION
+% Panduan TA MCS UGM 2026
+% ============================================================
+
+% --------------------------------------------------
+% 1. Bahasa & Encoding
+% --------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[indonesian]{babel}
+
+% --------------------------------------------------
+% 2. Margin & Geometri
+%    Panduan: atas 4cm, kiri 4cm, bawah 3cm, kanan 3cm
+% --------------------------------------------------
+\usepackage[top=4cm, bottom=3cm, left=4cm, right=3cm]{geometry}
+\setlength{\headheight}{15pt}
+
+% --------------------------------------------------
+% 3. Font
+%    Panduan: Times New Roman / Calibri / Liberation Serif, 12pt
+% --------------------------------------------------
+\usepackage{times}
+\usepackage{microtype}
+
+% --------------------------------------------------
+% 4. Spasi & Paragraf
+%    Panduan: 1.5 spasi, indentasi 1.27 cm
+% --------------------------------------------------
+\usepackage{setspace}
+\onehalfspacing
+\setlength{\parindent}{1.27cm}
+\setlength{\parskip}{0pt}
+
+% --------------------------------------------------
+% 5. Matematika
+% --------------------------------------------------
+\usepackage{amsmath, amssymb, amsthm}
+
+% --------------------------------------------------
+% 6. Gambar & Tabel
+% --------------------------------------------------
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{float}
+
+% --------------------------------------------------
+% 7. Caption
+%    Panduan: tabel = atas, gambar = bawah, bold,
+%             huruf pertama kapital, 1 spasi jika > 1 baris
+% --------------------------------------------------
+\usepackage{caption}
+
+\captionsetup[table]{
+    labelfont     = bf,
+    textfont      = bf,
+    labelsep      = space,
+    justification = centering,
+    singlelinecheck = false,
+    position      = top,
+    skip          = 4pt,
+    belowskip     = 0pt,
+    font          = {singlespacing}
+}
+\captionsetup[figure]{
+    labelfont     = bf,
+    textfont      = bf,
+    labelsep      = space,
+    justification = centering,
+    singlelinecheck = false,
+    position      = bottom,
+    skip          = 6pt,
+    font          = {singlespacing}
+}
+
+% --------------------------------------------------
+% 8. URL (utilitas umum, tanpa doi package)
+%    CATATAN: \usepackage{doi} TIDAK dipakai karena
+%    biblatex sudah menangani DOI secara native
+% --------------------------------------------------
+\usepackage{url}
+
+% --------------------------------------------------
+% 9. csquotes — WAJIB sebelum biblatex jika babel aktif
+% --------------------------------------------------
+\usepackage[autostyle=false, style=american]{csquotes}
+
+% --------------------------------------------------
+% 10. Sitasi & Bibliografi (biblatex + biber)
+%     Panduan UGM: Sistem Harvard
+% --------------------------------------------------
+\usepackage[
+    backend      = bibtex8,
+    style        = authoryear,
+    natbib       = true,
+    maxnames     = 99,
+    maxcitenames = 2,
+    mincitenames = 1,
+    giveninits   = true,
+    uniquename   = init,
+    dashed       = false,
+    doi          = true,
+    url          = false,
+    isbn         = false,
+    eprint       = false,
+    autolang     = none,
+]{biblatex}
+
+\addbibresource{daftar_pustaka.bib}
+
+% ── Paksa "et al." tetap sebagai "et al." ─────────
+%    (override terjemahan babel Indonesian)
+\DefineBibliographyStrings{indonesian}{%
+    andothers = {et\addabbrvspace al\adddot},
+    and       = {dan},
+}
+
+% ── Format nama: Lastname, I.I. ──────────────────
+\DeclareNameAlias{default}{family-given}
+\DeclareNameAlias{sortname}{family-given}
+
+% ── Pemisah penulis: koma, & sebelum penulis terakhir
+\renewcommand*{\multinamedelim}{\addcomma\space}
+\renewcommand*{\finalnamedelim}{\space\&\space}
+
+% ── Pastikan "et al." tidak bold dalam sitasi ─────
+\renewbibmacro*{name:andothers}{%
+    \ifboolexpr{
+        test {\ifnumequal{\value{listcount}}{\value{liststop}}}
+        and
+        test \ifmorenames
+    }
+    {\printdelim{andothersdelim}%
+     \printtext{\normalfont et~al\adddot}}
+    {}}
+
+% ── Format DOI: doi: http://doi.org/xxx ──────────
+\DeclareFieldFormat{doi}{%
+    doi:\space
+    \ifhyperref
+        {\href{https://doi.org/#1}{\nolinkurl{http://doi.org/#1}}}
+        {\nolinkurl{http://doi.org/#1}}}
+
+% ── Format judul artikel: teks biasa ─────────────
+\DeclareFieldFormat[article]{title}{#1}
+\DeclareFieldFormat[inproceedings]{title}{#1}
+\DeclareFieldFormat{title}{#1}
+
+% ── Format judul sumber: italic ──────────────────
+\DeclareFieldFormat[article]{journaltitle}{\textit{#1}}
+\DeclareFieldFormat[inproceedings]{booktitle}{\textit{#1}}
+\DeclareFieldFormat[book]{title}{\textit{#1}}
+
+% ── Volume, nomor, halaman: angka tanpa label ────
+\DeclareFieldFormat[article]{volume}{#1}
+\DeclareFieldFormat[article]{number}{#1}
+\DeclareFieldFormat{pages}{#1}
+
+% ── Edisi buku ───────────────────────────────────
+\DeclareFieldFormat{edition}{edisi ke~#1}
+
+% ── Heading Daftar Pustaka (format judul bab UGM) ─
+\defbibheading{ugm}[DAFTAR PUSTAKA]{%
+    \vspace*{-\topskip}%
+    \begin{center}%
+        {\fontsize{14pt}{18pt}\selectfont\bfseries #1}%
+    \end{center}%
+    \vspace{20pt}%
+}
+
+% ──────────────────────────────────────────────────
+% CUSTOM BIBLIOGRAPHY DRIVERS — Format UGM MCS 2026
+% ──────────────────────────────────────────────────
+
+% ── @article ─────────────────────────────────────
+\DeclareBibliographyDriver{article}{%
+    \usebibmacro{bibindex}%
+    \usebibmacro{begentry}%
+    \printnames{author}%
+    \setunit{\addcomma\space}%
+    \printfield{year}%
+    \setunit{\addcomma\space}%
+    \printfield{title}%
+    \setunit{\addcomma\space}%
+    \printfield{journaltitle}%
+    \setunit{\addcomma\space}%
+    \printfield{volume}%
+    \setunit{\addcomma\space}%
+    \printfield{number}%
+    \setunit{\addcomma\space}%
+    \printfield{pages}%
+    \setunit{\addperiod\addspace}%
+    \printfield{doi}%
+    \usebibmacro{finentry}%
+}
+
+% ── @inproceedings ───────────────────────────────
+\DeclareBibliographyDriver{inproceedings}{%
+    \usebibmacro{bibindex}%
+    \usebibmacro{begentry}%
+    \printnames{author}%
+    \setunit{\addcomma\space}%
+    \printfield{year}%
+    \setunit{\addcomma\space}%
+    \printfield{title}%
+    \setunit{\addcomma\space}%
+    \printfield{booktitle}%
+    \setunit{\addcomma\space}%
+    \printlist{location}%
+    \setunit{\addcomma\space}%
+    \printfield{pages}%
+    \setunit{\addperiod\addspace}%
+    \printfield{doi}%
+    \usebibmacro{finentry}%
+}
+
+% ── @book ────────────────────────────────────────
+\DeclareBibliographyDriver{book}{%
+    \usebibmacro{bibindex}%
+    \usebibmacro{begentry}%
+    \printnames{author}%
+    \setunit{\addcomma\space}%
+    \printfield{year}%
+    \setunit{\addcomma\space}%
+    \printfield{title}%
+    \setunit{\addcomma\space}%
+    \printfield{edition}%
+    \setunit{\addcomma\space}%
+    \ifnameundef{editor}{}{%
+        \printnames{editor}\addcomma\space
+        \bibstring{editor}%
+        \setunit{\addcomma\space}}%
+    \printlist{publisher}%
+    \setunit{\addcomma\space}%
+    \printlist{location}%
+    \setunit{\addperiod\addspace}%
+    \printfield{doi}%
+    \usebibmacro{finentry}%
+}
+
+% ── @misc / @online (arXiv, laporan teknis) ──────
+\DeclareBibliographyDriver{misc}{%
+    \usebibmacro{bibindex}%
+    \usebibmacro{begentry}%
+    \printnames{author}%
+    \setunit{\addcomma\space}%
+    \printfield{year}%
+    \setunit{\addcomma\space}%
+    \printfield{title}%
+    \setunit{\addcomma\space}%
+    \iffieldundef{journaltitle}{}{%
+        \printfield{journaltitle}\setunit{\addcomma\space}}%
+    \setunit{\addperiod\addspace}%
+    \printfield{doi}%
+    \usebibmacro{finentry}%
+}
+\DeclareBibliographyAlias{online}{misc}
+
+% ── Spasi bibliografi ─────────────────────────────
+%    Panduan: 1 spasi dalam entri, 1.5 spasi antar entri
+\AtBeginBibliography{\singlespacing}
+\setlength{\bibitemsep}{0.5\baselineskip}
+
+% --------------------------------------------------
+% 11. Hyperref — HARUS SETELAH biblatex
+% --------------------------------------------------
+\usepackage[hidelinks, pdfusetitle]{hyperref}
+
+% --------------------------------------------------
+% 12. Header & Footer
+%     Panduan: halaman pertama bab = bawah tengah
+%              halaman lainnya     = kanan atas
+% --------------------------------------------------
+\usepackage{fancyhdr}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+\fancypagestyle{plain}{%
+    \fancyhf{}%
+    \fancyfoot[C]{\thepage}%
+    \renewcommand{\headrulewidth}{0pt}%
+    \renewcommand{\footrulewidth}{0pt}%
+}
+
+% --------------------------------------------------
+% 13. Daftar Isi, Gambar, Tabel
+%     Panduan: 1 spasi
+% --------------------------------------------------
+\usepackage[titles]{tocloft}
+\usepackage{etoolbox}   % Dimuat SATU KALI di sini
+
+\pretocmd{\tableofcontents}{%
+    \addcontentsline{toc}{chapter}{%
+        \texorpdfstring{\MakeUppercase{\contentsname}}%
+                       {\contentsname}}}{}{}
+\pretocmd{\listoffigures}{%
+    \addcontentsline{toc}{chapter}{%
+        \texorpdfstring{\MakeUppercase{\listfigurename}}%
+                       {\listfigurename}}}{}{}
+\pretocmd{\listoftables}{%
+    \addcontentsline{toc}{chapter}{%
+        \texorpdfstring{\MakeUppercase{\listtablename}}%
+                       {\listtablename}}}{}{}
+
+\renewcommand{\cfttoctitlefont}{%
+    \hfill\normalfont\normalsize\bfseries\MakeUppercase}
+\renewcommand{\cftaftertoctitle}{\hfill}
+\renewcommand{\cftlottitlefont}{%
+    \hfill\normalfont\normalsize\bfseries\MakeUppercase}
+\renewcommand{\cftafterlottitle}{\hfill}
+\renewcommand{\cftloftitlefont}{%
+    \hfill\normalfont\normalsize\bfseries\MakeUppercase}
+\renewcommand{\cftafterloftitle}{\hfill}
+
+\renewcommand{\cftdotsep}{1}
+\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftchapfont}{\normalfont\normalsize\bfseries}
+\renewcommand{\cftchappagefont}{\normalfont\normalsize\bfseries}
+\renewcommand{\cftchappresnum}{BAB }
+\renewcommand{\cftchapaftersnum}{\quad}
+
+\newlength{\mylen}
+\settowidth{\mylen}{\normalfont\normalsize\bfseries BAB VIII\quad}
+\setlength{\cftchapnumwidth}{\mylen}
+\setlength{\cftsecindent}{2.5em}
+\setlength{\cftsecnumwidth}{2.5em}
+
+% --------------------------------------------------
+% 14. List & Enumerasi
+% --------------------------------------------------
+\usepackage{enumitem}
+
+% --------------------------------------------------
+% 15. Kode Sumber
+%     Panduan 2.2.4: font berbeda, nomor baris
+% --------------------------------------------------
+\usepackage{listings}
+\usepackage{xcolor}
+
+\lstset{
+    basicstyle        = \ttfamily\footnotesize,
+    breaklines        = true,
+    keywordstyle      = \bfseries\color{blue!70!black},
+    commentstyle      = \itshape\color{green!50!black},
+    stringstyle       = \color{orange!80!black},
+    numberstyle       = \tiny\color{gray},
+    numbers           = left,
+    frame             = single,
+    backgroundcolor   = \color{gray!8},
+    xleftmargin       = 1.5em,
+    framexleftmargin  = 1.5em,
+    captionpos        = b,
+}
+
+% --------------------------------------------------
+% 16. Format Judul Bab & Subbab
+%     Panduan 2.2.2:
+%     Bab     : 14pt bold KAPITAL, simetris, 4cm dari atas
+%     Sub bab : 12pt bold, Title Case
+%     Sub-sub : 12pt bold, hanya kata pertama kapital
+% --------------------------------------------------
+\usepackage{titlesec}
+
+\titleformat{\chapter}[display]
+    {\normalfont\fontsize{14pt}{18pt}\selectfont\bfseries\centering}
+    {BAB \Roman{chapter}}{6pt}{\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{0pt}{20pt}
+
+\renewcommand{\thechapter}{\Roman{chapter}}
+
+\makeatletter
+\renewcommand{\thefigure}{\arabic{chapter}.\arabic{figure}}
+\renewcommand{\thetable}{\arabic{chapter}.\arabic{table}}
+\renewcommand{\theequation}{\arabic{chapter}.\arabic{equation}}
+\makeatother
+
+\renewcommand{\thesection}{\arabic{chapter}.\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+
+\titleformat{\section}
+    {\normalfont\normalsize\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}
+    {\normalfont\normalsize\bfseries}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}
+    {\normalfont\normalsize\bfseries}{\thesubsubsection}{1em}{}
